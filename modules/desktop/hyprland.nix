@@ -2,15 +2,12 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }: let
   cfg = config.dotfiles.desktop;
   isHyprlandEnabled = cfg.enable && (builtins.elem "hyprland" cfg.environments);
   isNvidia = builtins.elem "nvidia" config.services.xserver.videoDrivers;
 in {
-  imports = [inputs.hyprland.nixosModules.default];
-
   config = lib.mkIf isHyprlandEnabled {
     programs.hyprland = {
       enable = true;
