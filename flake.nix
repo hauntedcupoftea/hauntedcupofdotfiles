@@ -60,6 +60,12 @@
       inputs.systems.follows = "systems";
     };
 
+    hyprscreenshot = {
+      url = "github:hyprwm/hyprscreenshot";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+    };
+
     walker = {
       url = "github:abenz1267/walker";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -96,7 +96,6 @@ in {
           # screen capture stack (was home/desktop/screen-recording.nix)
           # wf-recorder
           hyprshot
-          grimblast
           slurp
           flameshot
           # gaming (was home/gaming/gaming.nix)

@@ -11,7 +11,7 @@
     # ./kurukurudm.nix
     # ./sddm.nix
     # ./greetd.nix
-
+    ./remote-control.nix
     ./ssh.nix
     ./shells.nix
     ./security.nix

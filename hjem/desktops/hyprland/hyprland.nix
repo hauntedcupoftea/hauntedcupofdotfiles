@@ -3,6 +3,7 @@
   lib,
   pkgs,
   osConfig,
+  inputs,
   ...
 }: let
   cfg = config.dotfiles.environments.hyprland;
@@ -43,6 +44,8 @@
     )
     orderedMonitors
   );
+  hyprscreenshot =
+    inputs.hyprscreenshot.packages."${pkgs.stdenv.hostPlatform.system}".default;
 in {
   options.dotfiles.environments.hyprland = {
     enable = lib.mkEnableOption "hyprland configuration";
@@ -211,9 +214,7 @@ in {
         hl.bind(mod .. " + L", hl.dsp.focus({ direction = "right" }))
 
         -- Screenshots
-        hl.bind("Print",              hl.dsp.exec_cmd("runapp -v grimblast copy area --notify"))
-        hl.bind(altMod .. " + Print", hl.dsp.exec_cmd("runapp -v hyprshot -m region --clipboard-only"))
-        hl.bind(mod .. " + Print",    hl.dsp.exec_cmd("runapp -v hyprshot -m output"))
+        hl.bind("Print",              hl.dsp.exec_cmd("runapp -v ${lib.getExe hyprscreenshot}"))
 
         -- Special workspace
         hl.bind(mod .. " + S",       hl.dsp.workspace.toggle_special("magic"))
