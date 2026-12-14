@@ -65,6 +65,26 @@ in {
             mime = "application/postscript";
             run = "mediainfo";
           }
+          {
+            url = "*.csv";
+            run = "rich-preview";
+          }
+          {
+            url = "*.md";
+            run = "rich-preview";
+          }
+          {
+            url = "*.rst";
+            run = "rich-preview";
+          }
+          {
+            url = "*.ipynb";
+            run = "rich-preview";
+          }
+          {
+            url = "*.json";
+            run = "rich-preview";
+          }
         ];
         plugin.prepend_preloaders = [
           {
@@ -101,6 +121,11 @@ in {
           desc = "run gitui";
         }
         {
+          on = ["g" "j"];
+          run = "plugin jjui";
+          desc = "run jjui";
+        }
+        {
           on = ["C"];
           run = "plugin ouch";
           desc = "Compress with ouch";
@@ -108,10 +133,12 @@ in {
       ];
     };
 
-    # plugins and init.lua not in rum — manage via files
     files.".config/yazi/plugins/full-border.yazi".source = "${pkgs.yaziPlugins.full-border}";
     files.".config/yazi/plugins/git.yazi".source = "${pkgs.yaziPlugins.git}";
+    files.".config/yazi/plugins/gitui.yazi".source = "${pkgs.yaziPlugins.gitui}";
+    files.".config/yazi/plugins/jjui.yazi".source = "${pkgs.yaziPlugins.jjui}";
     files.".config/yazi/plugins/mediainfo.yazi".source = "${pkgs.yaziPlugins.mediainfo}";
+    files.".config/yazi/plugins/rich-preview.yazi".source = "${pkgs.yaziPlugins.rich-preview}";
     files.".config/yazi/plugins/mount.yazi".source = "${pkgs.yaziPlugins.mount}";
     files.".config/yazi/plugins/ouch.yazi".source = "${pkgs.yaziPlugins.ouch}";
     files.".config/yazi/plugins/recycle-bin.yazi".source = "${pkgs.yaziPlugins.recycle-bin}";

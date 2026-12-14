@@ -79,6 +79,7 @@ in {
           hauntedcupof-nvim
           wget2
           jujutsu
+          jjui
         ];
       };
 
