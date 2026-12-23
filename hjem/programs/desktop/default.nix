@@ -1,5 +1,6 @@
 {...}: {
   imports = [
+    ./discord.nix
     ./extras.nix
     ./mangohud.nix
     ./mpv.nix
@@ -11,6 +12,5 @@
     ./kitty.nix
     ./rio.nix
     ./walker.nix
-    ./vesktop.nix
   ];
 }

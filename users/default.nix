@@ -8,6 +8,7 @@
   hjem = {
     extraModules = [
       inputs.hjem-rum.hjemModules.default
+      inputs.nixcord.hjemModules.nixcord
       ../hjem
     ];
     specialArgs = {

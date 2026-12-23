@@ -85,18 +85,6 @@ in {
             Environment = "PATH=${lib.makeBinPath [pkgs.wl-clipboard]}:/run/current-system/sw/bin";
           };
         };
-
-        gnome-keyring = {
-          description = "gnome-keyring daemon autostart";
-          wantedBy = ["graphical-session.target"];
-          after = ["graphical-session.target"];
-          partOf = ["graphical-session.target"];
-          serviceConfig = {
-            ExecStart = "${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --start --components=pkcs11";
-            Restart = "on-failure";
-            RestartSec = 5;
-          };
-        };
       };
     };
 

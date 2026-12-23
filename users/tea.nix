@@ -103,12 +103,7 @@ in {
             general.runner_mode = "drun";
           };
         };
-        vesktop = {
-          enable = true;
-          arrpc.enable = true;
-          hardwareVideoAcceleration = true;
-        };
-
+        discord.enable = true;
         packages = with pkgs; [
           zen-browser
           dbeaver-bin
